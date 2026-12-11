@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create a Pet's Care account</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="auth-page">
+<div class="container">
+  <form id="signupForm" class="form-card" method="post" action="/auth/register" novalidate>
+    <h2>Create a Pet's Care account</h2>
+
+    <div class="input-group">
+      <label for="signupName">Name</label>
+      <input type="text" id="signupName" name="username" maxlength="100" autocomplete="name" aria-describedby="nameErr" required />
+      <span class="error" aria-live="polite" id="nameErr"></span>
+    </div>
+
+    <div class="input-group">
+      <label for="signupEmail">Email</label>
+      <input type="email" id="signupEmail" name="email" maxlength="254" autocomplete="username" aria-describedby="signupEmailErr" required />
+      <span class="error" aria-live="polite" id="signupEmailErr"></span>
+    </div>
+
+    <div class="input-group">
+      <label for="signupPassword">Password</label>
+      <input type="password" id="signupPassword" name="password" minlength="8" autocomplete="new-password" aria-describedby="passwordHint signupPassErr" required />
+      <p id="passwordHint" class="field-note">Use at least 8 characters, including uppercase and lowercase letters, a number, and a symbol.</p>
+      <span class="error" aria-live="polite" id="signupPassErr"></span>
+    </div>
+
+    <button type="submit">Create Account</button>
+
+    <p class="switch">Already have an account?
+      <a href="login.html">Login</a>
+    </p>
+    <p class="switch"><a href="index.html#services">&larr; Back to veterinary services</a></p>
+  </form>
+</div>
+<script src="config.js"></script>
+<script src="signup.js"></script>
+</body>
+</html>
