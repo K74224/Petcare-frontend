@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f1">
+  <title>Pet's Care — Veterinary appointments</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner navbar">
+      <button class="brand" type="button" data-action="home" aria-label="Pet's Care home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>Pet's <span class="brand-accent">Care</span></span>
+      </button>
+      <nav class="primary-nav nav-links" aria-label="Main navigation">
+        <button type="button" data-action="services">Services</button>
+        <button type="button" data-action="appointments" data-booker>My appointments</button>
+        <button type="button" data-action="pets" data-owner hidden>My pets</button>
+        <button type="button" data-action="admin" data-staff hidden>Staff</button>
+      </nav>
+      <div class="header-actions">
+        <button class="button subtle small" type="button" data-action="login" data-guest>Login</button>
+        <button class="button primary small signup-button" type="button" data-action="signup" data-guest>Sign Up</button>
+        <button class="button subtle small" type="button" data-action="account" data-member hidden>Account</button>
+        <button class="button outline small" type="button" data-action="logout" data-member hidden>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <p id="notification" class="notice global-notice" role="status" hidden></p>
+    <div id="home-view" class="view">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow"><span aria-hidden="true"></span> Happy New Year Dr. Amir &amp; Eng. Mariam &amp; Eng. Nour</p>
+          <h1 id="hero-title">Book your pet’s<br class="wide-break"> next <em>visit.</em></h1>
+          <p class="hero-copy">Book a vet visit, find a time that works for you, and keep all of your pet’s appointments in one place.</p>
+          <div class="hero-actions">
+            <button class="button primary" type="button" data-action="book" data-booker>Book a visit</button>
+            <button class="button outline" type="button" data-action="services">Explore services</button>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="/assets/holiday-dog.jpg" alt="Dog in a Santa hat beside a Christmas tree and wrapped gifts" width="2560" height="1707" fetchpriority="high">
+        </figure>
+      </section>
+
+      <section id="services" class="services-section" aria-labelledby="services-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="services-title" tabindex="-1">Veterinary services</h2>
+            <p>Find the right visit for your pet.</p>
+          </div>
+          <label class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Search services</span>
+            <input id="service-search" type="search" placeholder="Search services" autocomplete="off">
+          </label>
+        </div>
+        <p id="service-status" class="notice" role="status">Loading services…</p>
+        <span id="service-count" class="visually-hidden" aria-live="polite"></span>
+        <div id="result" class="service-grid"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span class="footer-brand">Pet's Care</span>
+      <span>Veterinary appointment booking</span>
+      <button class="text-button" type="button" data-action="services">Browse services</button>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js?v=egp"></script>
+</body>
+</html>

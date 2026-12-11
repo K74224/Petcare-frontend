@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f1">
+  <title>My Account | Pet's Care</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner navbar">
+      <button class="brand" type="button" data-action="home" aria-label="Pet's Care home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>Pet's <span class="brand-accent">Care</span></span>
+      </button>
+      <nav class="primary-nav nav-links" aria-label="Main navigation">
+        <button type="button" data-action="services">Services</button>
+        <button type="button" data-action="appointments" data-booker>My appointments</button>
+        <button type="button" data-action="pets" data-owner hidden>My pets</button>
+        <button type="button" data-action="admin" data-staff hidden>Staff</button>
+      </nav>
+      <div class="header-actions">
+        <button class="button subtle small" type="button" data-action="login" data-guest>Login</button>
+        <button class="button primary small signup-button" type="button" data-action="signup" data-guest>Sign Up</button>
+        <button class="button subtle small" type="button" data-action="account" data-member hidden>Account</button>
+        <button class="button outline small" type="button" data-action="logout" data-member hidden>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <p id="notification" class="notice global-notice" role="status" hidden></p>
+
+    <section id="appointments-view" class="view dashboard" aria-labelledby="appointments-title" hidden>
+      <div class="dashboard-heading">
+        <div><h1 id="appointments-title" tabindex="-1">My appointments</h1><p>Manage upcoming visits and see your pet’s history.</p></div>
+        <button class="button primary" type="button" data-action="book">Book a visit</button>
+      </div>
+      <div class="segmented-control" aria-label="Appointment views">
+        <button type="button" data-appointment-filter="upcoming" aria-pressed="true">Upcoming</button>
+        <button type="button" data-appointment-filter="past" aria-pressed="false">Past</button>
+      </div>
+      <p id="appointments-status" class="notice" role="status" hidden></p>
+      <div id="appointment-list" class="record-list"></div>
+    </section>
+
+    <section id="pets-view" class="view dashboard" aria-labelledby="pets-title" hidden>
+      <div class="dashboard-heading">
+        <div><h1 id="pets-title" tabindex="-1">My pets</h1><p>Keep your pet profiles up to date for future visits.</p></div>
+        <button class="button primary" type="button" data-action="add-pet">Add a pet</button>
+      </div>
+      <p id="pets-status" class="notice" role="status" hidden></p>
+      <div id="pet-list" class="service-grid"></div>
+    </section>
+
+    <section id="account-view" class="view dashboard" aria-labelledby="account-title" hidden>
+      <div class="dashboard-heading">
+        <div><h1 id="account-title" tabindex="-1">My account</h1><p>Update your contact details.</p></div>
+      </div>
+      <form id="account-form" class="surface account-form form-stack">
+        <label>Full name<input name="name" type="text" maxlength="100" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+        <label id="account-password-field" hidden>Current password<input name="currentPassword" type="password" autocomplete="current-password"></label>
+        <p class="notice form-error" data-form-message role="status" hidden></p>
+        <div><button class="button primary" type="submit">Save changes</button></div>
+      </form>
+    </section>
+
+    <section id="admin-view" class="view dashboard" aria-labelledby="admin-title" hidden>
+      <div class="dashboard-heading">
+        <div><h1 id="admin-title" tabindex="-1">Clinic management</h1><p>Review bookings, manage services, and set availability.</p></div>
+      </div>
+      <div class="segmented-control" aria-label="Clinic management views">
+        <button type="button" data-admin-view="appointments" aria-pressed="true">Bookings</button>
+        <button type="button" data-admin-view="services" aria-pressed="false">Services</button>
+        <button type="button" data-admin-view="slots" aria-pressed="false">Availability</button>
+      </div>
+      <section id="admin-appointments" class="admin-section" aria-labelledby="admin-appointments-title">
+        <div class="section-heading compact">
+          <h2 id="admin-appointments-title">Bookings</h2>
+          <label class="filter-date">Filter by date<input id="admin-date-filter" type="date"></label>
+        </div>
+        <p id="admin-appointments-status" class="notice" role="status" hidden></p>
+        <div id="admin-appointment-list" class="record-list"></div>
+      </section>
+      <section id="admin-services" class="admin-section" aria-labelledby="admin-services-title" hidden>
+        <div class="section-heading compact">
+          <h2 id="admin-services-title">Services</h2>
+          <button class="button primary small" type="button" data-action="add-service">Add a service</button>
+        </div>
+        <p id="admin-services-status" class="notice" role="status" hidden></p>
+        <div id="admin-service-list" class="record-list"></div>
+      </section>
+      <section id="admin-slots" class="admin-section" aria-labelledby="admin-slots-title" hidden>
+        <div class="section-heading compact">
+          <h2 id="admin-slots-title">Availability</h2>
+          <button class="button primary small" type="button" data-action="add-slot">Add a time slot</button>
+        </div>
+        <p id="admin-slots-status" class="notice" role="status" hidden></p>
+        <div id="admin-slot-list" class="record-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span class="footer-brand">Pet's Care</span>
+      <span>Veterinary appointment booking</span>
+      <button class="text-button" type="button" data-action="services">Browse services</button>
+    </div>
+  </footer>
+
+  <dialog id="booking-dialog" aria-labelledby="booking-title" class="dialog">
+    <div class="dialog-inner">
+      <button class="close-button" type="button" data-close aria-label="Close">×</button>
+      <h2 id="booking-title">Book a visit</h2>
+      <p id="booking-description" class="dialog-description"></p>
+      <form id="booking-form" class="form-stack">
+        <label>Service<select name="serviceId" required></select></label>
+        <label>Pet<select name="petId" required></select></label>
+        <button id="booking-add-pet" class="text-button self-start" type="button" data-action="add-booking-pet" hidden>Add your first pet</button>
+        <label>Available time<select name="slotId" required disabled></select></label>
+        <p id="slot-status" class="field-note" role="status"></p>
+        <p class="notice form-error" data-form-message role="status" hidden></p>
+        <button id="booking-submit" class="button primary full-width" type="submit" disabled>Request appointment</button>
+      </form>
+      <div id="booking-result" hidden>
+        <div class="confirmation-check" aria-hidden="true">✓</div>
+        <p id="confirmation-message" class="dialog-description"></p>
+        <dl id="confirmation-details" class="confirmation-details"></dl>
+        <button class="button primary full-width" type="button" data-action="view-confirmed-booking">View my appointments</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="pet-dialog" aria-labelledby="pet-dialog-title" class="dialog">
+    <div class="dialog-inner">
+      <button class="close-button" type="button" data-close aria-label="Close">×</button>
+      <h2 id="pet-dialog-title">Add a pet</h2>
+      <form id="pet-form" class="form-stack">
+        <label>Pet name<input name="name" type="text" maxlength="80" required></label>
+        <label>Species<input name="species" type="text" maxlength="40" list="species-options" required></label>
+        <datalist id="species-options"><option value="Dog"></option><option value="Cat"></option><option value="Rabbit"></option><option value="Bird"></option><option value="Other"></option></datalist>
+        <div class="form-columns">
+          <label>Breed <span>(optional)</span><input name="breed" type="text" maxlength="80"></label>
+          <label>Age in years <span>(optional)</span><input name="ageYears" type="number" min="0" max="100" step="0.1"></label>
+        </div>
+        <p class="notice form-error" data-form-message role="status" hidden></p>
+        <button class="button primary full-width" type="submit">Save pet</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="service-dialog" aria-labelledby="service-dialog-title" class="dialog">
+    <div class="dialog-inner">
+      <button class="close-button" type="button" data-close aria-label="Close">×</button>
+      <h2 id="service-dialog-title">Add a service</h2>
+      <form id="service-form" class="form-stack">
+        <label>Service name<input name="name" type="text" maxlength="100" required></label>
+        <label>Description<textarea name="description" rows="3" maxlength="500" required></textarea></label>
+        <div class="form-columns">
+          <label>Duration in minutes<input name="durationMinutes" type="number" min="5" max="180" required></label>
+          <label>Price (EGP)<input name="price" type="number" min="0" max="999999.99" step="0.01" required></label>
+        </div>
+        <p class="notice form-error" data-form-message role="status" hidden></p>
+        <button class="button primary full-width" type="submit">Save service</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="slot-dialog" aria-labelledby="slot-dialog-title" class="dialog">
+    <div class="dialog-inner">
+      <button class="close-button" type="button" data-close aria-label="Close">×</button>
+      <h2 id="slot-dialog-title">Add a time slot</h2>
+      <form id="slot-form" class="form-stack">
+        <label>Service<select name="serviceId" required></select></label>
+        <label>Start date and time<input name="startsAt" type="datetime-local" required></label>
+        <p class="field-note">Times use your current time zone.</p>
+        <p class="notice form-error" data-form-message role="status" hidden></p>
+        <button class="button primary full-width" type="submit">Save time slot</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="action-dialog" aria-labelledby="action-title" class="dialog">
+    <div class="dialog-inner">
+      <button class="close-button" type="button" data-close aria-label="Close">×</button>
+      <h2 id="action-title"></h2>
+      <p id="action-description" class="dialog-description"></p>
+      <form id="action-form" class="form-stack">
+        <p class="notice form-error" data-form-message role="status" hidden></p>
+        <div class="dialog-actions">
+          <button class="button outline" type="button" data-close>Go back</button>
+          <button id="action-submit" class="button primary" type="submit"></button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  <script src="config.js"></script>
+  <script src="staff.js"></script>
+  <script src="script.js?v=egp"></script>
+</body>
+</html>
