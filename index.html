@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f1">
   <title>Pet's Care — Veterinary appointments</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=countdown">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +64,25 @@
         <span id="service-count" class="visually-hidden" aria-live="polite"></span>
         <div id="result" class="service-grid"></div>
       </section>
+
+      <section class="release-countdown surface" aria-labelledby="release-title">
+        <div>
+          <h2 id="release-title">Avengers: Doomsday</h2>
+          <p class="release-date">Egypt cinema release <time id="countdown-date" hidden></time></p>
+        </div>
+        <div id="release-timer" class="release-timer" role="timer" aria-label="Time until the Egypt cinema release" hidden>
+          <dl>
+            <div><dt>Days</dt><dd id="countdown-days"></dd></div>
+            <div><dt>Hours</dt><dd id="countdown-hours"></dd></div>
+            <div><dt>Minutes</dt><dd id="countdown-minutes"></dd></div>
+            <div><dt>Seconds</dt><dd id="countdown-seconds"></dd></div>
+          </dl>
+        </div>
+        <div class="release-feedback">
+          <p id="countdown-status" role="status">Loading countdown…</p>
+          <button id="countdown-retry" class="button outline small" type="button" hidden>Retry countdown</button>
+        </div>
+      </section>
     </div>
 
   </main>
@@ -78,5 +97,6 @@
 
   <script src="config.js"></script>
   <script src="script.js?v=egp"></script>
+  <script src="countdown.js"></script>
 </body>
 </html>
